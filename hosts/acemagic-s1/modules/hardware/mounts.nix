@@ -32,7 +32,6 @@
         "compress=zstd:3"
         "noauto"
         "nodatacow"
-        "x-systemd.automount"
       ];
     };
     "/run/media/damima/Archive" = {
@@ -43,7 +42,6 @@
         "noatime"
         "compress=zstd:3"
         "noauto"
-        "x-systemd.automount"
       ];
     };
   };
