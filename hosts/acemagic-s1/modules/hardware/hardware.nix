@@ -6,6 +6,7 @@
     ./ddc-ci.nix
     ./mounts.nix
     ./sudo.nix
+    ./printer.nix
     #./wifi.nix
     #./windows-mount.nix
   ];

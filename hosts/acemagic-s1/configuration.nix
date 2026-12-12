@@ -17,7 +17,6 @@
   boot.plymouth.enable = true;
   boot.kernel.sysctl."kernel.sysrq" = 1;
   services.ntp.enable = false;
-  boot.initrd.systemd.enable = true;
 
   # --- Память и Своп ---
   swapDevices = [

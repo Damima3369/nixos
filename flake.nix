@@ -3,7 +3,7 @@
 
   inputs = {
     secret.url = "git+ssh://git@github.com/Damima3369/nixos-secret.git?ref=refs/heads/main";
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     home-manager = {

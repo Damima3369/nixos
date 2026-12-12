@@ -46,7 +46,7 @@
         #pipx
 
         # --- Офис, Заметки и Обучение ---
-        libreoffice-fresh
+        libreoffice
         obsidian
         klavaro
         qalculate-qt
