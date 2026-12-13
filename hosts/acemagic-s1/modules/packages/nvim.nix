@@ -15,12 +15,10 @@
         packages.myVimPackage = with pkgs.vimPlugins; {
           start = [
             nvim-lspconfig
-            nvim-cmp
             nvim-treesitter.withAllGrammars
             telescope-nvim
             neo-tree-nvim
             lualine-nvim
-            bufferline-nvim
             toggleterm-nvim
             gitsigns-nvim
             which-key-nvim

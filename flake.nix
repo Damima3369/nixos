@@ -7,17 +7,13 @@
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     plasma-manager = {
       url = "github:nix-community/plasma-manager";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
-    };
-    nixos-generators = {
-      url = "github:nix-community/nixos-generators";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
     apple-emoji.url = "github:oxcl/nix-flake-apple-emoji";
     pineconemc = {
@@ -50,7 +46,6 @@
 
     let
       system = "x86_64-linux";
-      system-aarch64 = "aarch64-linux";
 
     in
     {
@@ -58,7 +53,10 @@
         acemagic-s1 = nixpkgs.lib.nixosSystem {
           specialArgs = {
             inherit secret apple-emoji;
-            pkgs-unstable = nixpkgs-unstable.legacyPackages.${system};
+            pkgs-unstable = import nixpkgs-unstable {
+              inherit system;
+              config.allowUnfree = true;
+            };
           };
           modules = [
             ./hosts/acemagic-s1/configuration.nix
@@ -82,19 +80,6 @@
               home-manager.sharedModules = [
                 plasma-manager.homeModules.plasma-manager
               ];
-            }
-          ];
-        };
-        orangepi4 = nixpkgs.lib.nixosSystem {
-          specialArgs = {
-            inherit secret apple-emoji;
-            pkgs-unstable = nixpkgs-unstable.legacyPackages.${system-aarch64};
-          };
-          modules = [
-            ./hosts/orangepi4/configuration.nix
-            nix-index-database.nixosModules.nix-index
-            {
-              programs.nix-index-database.comma.enable = true;
             }
           ];
         };

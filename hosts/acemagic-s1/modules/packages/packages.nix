@@ -1,7 +1,5 @@
 { pkgs, pkgs-unstable, ... }:
 {
-  nixpkgs.config.allowUnfree = true;
-
   imports = [
     ./ssh.nix
     ./fish.nix
@@ -39,6 +37,7 @@
         rar
         unrar
         f3
+        aria2
 
         # --- Разработка и Скрипты ---
         vscode

@@ -51,7 +51,6 @@
               launchers = [
                 "preferred://browser" # Авто браузер
                 "applications:com.ayugram.desktop" # Или полный путь, если не в стандартном месте
-                "applications:doublecmd.desktop"
               ];
             };
           }

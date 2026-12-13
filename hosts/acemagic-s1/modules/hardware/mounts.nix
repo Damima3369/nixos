@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, ... }:
 {
   fileSystems = {
     "/ramdisk" = {
@@ -29,7 +29,6 @@
       options = [
         "nofail"
         "noatime"
-        "compress=zstd:3"
         "noauto"
         "nodatacow"
       ];
@@ -65,15 +64,6 @@
           "3.0"
         ];
       };
-      Torrents = {
-        spec = "UUID=343228d5-98ff-4672-ad6f-a8b247e27e4a";
-        hashTableSizeMB = 256;
-        verbosity = "crit";
-        extraOptions = [
-          "--loadavg-target"
-          "3.0"
-        ];
-      };
       System = {
         spec = "UUID=96ab00a6-bae4-4878-b6c9-0e2f8cde12c4";
         hashTableSizeMB = 128;
@@ -91,6 +81,38 @@
           "--loadavg-target"
           "3.0"
         ];
+      };
+    };
+  };
+
+  systemd.services = {
+    "beesd@System" = {
+      after = [ "local-fs.target" ];
+      serviceConfig = {
+        Restart = lib.mkForce "on-failure";
+        RestartSec = 5;
+        RuntimeDirectoryPreserve = "yes";
+      };
+    };
+    "beesd@Data" = {
+      after = [
+        "local-fs.target"
+        "run-media-damima-Data.mount"
+      ];
+      serviceConfig = {
+        Restart = lib.mkForce "on-failure";
+        RestartSec = 5;
+        RuntimeDirectoryPreserve = "yes";
+      };
+    };
+    "beesd@Archive" = {
+      wantedBy = lib.mkForce [ "run-media-damima-Archive.mount" ];
+      bindsTo = [ "run-media-damima-Archive.mount" ];
+      after = [ "run-media-damima-Archive.mount" ];
+      serviceConfig = {
+        Restart = lib.mkForce "on-failure";
+        RestartSec = 5;
+        RuntimeDirectoryPreserve = "yes";
       };
     };
   };

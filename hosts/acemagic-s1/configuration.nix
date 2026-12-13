@@ -5,18 +5,22 @@
     ./modules/modules.nix
   ];
 
-  # --- Загрузчик (GRUB c UEFI и автодетектом Windows) ---
-  boot.loader.systemd-boot.enable = false;
-  boot.loader.grub = {
-    enable = lib.mkForce true;
-    device = "nodev";
-    efiSupport = true;
-    useOSProber = true;
+  # --- Загрузчик (GRUB c UEFI) ---
+  boot = {
+    loader = {
+      systemd-boot.enable = false;
+      grub = {
+        enable = lib.mkForce true;
+        device = "nodev";
+        efiSupport = true;
+        useOSProber = false;
+      };
+      efi.canTouchEfiVariables = true;
+      timeout = 1;
+    };
+    plymouth.enable = true;
+    kernel.sysctl."kernel.sysrq" = 1;
   };
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.plymouth.enable = true;
-  boot.kernel.sysctl."kernel.sysrq" = 1;
-  services.ntp.enable = false;
 
   # --- Память и Своп ---
   swapDevices = [
@@ -78,9 +82,6 @@
     pulse.enable = true;
   };
 
-  # --- Печать ---
-  services.printing.enable = true;
-
   # --- Настройки пользователя ---
   users.users.damima = {
     isNormalUser = true;
@@ -101,6 +102,8 @@
   nixpkgs.hostPlatform = "x86_64-linux";
   system.stateVersion = "25.05";
 
+  environment.sessionVariables.NIXPKGS_ALLOW_UNFREE = "1";
+
   nix = {
     settings = {
       experimental-features = [
@@ -118,6 +121,7 @@
     gc = {
       automatic = true;
       dates = "weekly";
+      options = "--delete-older-than 14d";
     };
   };
 }
