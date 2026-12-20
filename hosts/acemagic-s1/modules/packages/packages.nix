@@ -38,6 +38,7 @@
         unrar
         f3
         aria2
+        fsearch
 
         # --- Разработка и Скрипты ---
         vscode
