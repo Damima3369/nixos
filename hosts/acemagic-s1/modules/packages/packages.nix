@@ -58,12 +58,14 @@
         qpwgraph
         yt-dlp
         ytfzf
+        murglar
+        animurglar
 
         # --- Интернет и Мессенджеры ---
         google-chrome
         discord
         thunderbird
-        #opensnitch-ui
+        wechat
 
         # --- Интеграция, Виртуализация и Смартфоны ---
         scrcpy

@@ -28,6 +28,18 @@
       url = "github:Damima3369/TorrServer";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    murglar = {
+      url = "github:Damima3369/Murglar";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    animurglar = {
+      url = "github:Damima3369/AniMurglar";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    wechat = {
+      url = "github:Damima3369/WeChat";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -41,6 +53,9 @@
       pineconemc,
       nix-index-database,
       torrserver,
+      murglar,
+      animurglar,
+      wechat,
       ...
     }:
 
@@ -62,7 +77,12 @@
             ./hosts/acemagic-s1/configuration.nix
 
             {
-              nixpkgs.overlays = [ pineconemc.overlays.default ];
+              nixpkgs.overlays = [
+                pineconemc.overlays.default
+                murglar.overlays.default
+                animurglar.overlays.default
+                wechat.overlays.default
+              ];
             }
 
             torrserver.nixosModules.default
